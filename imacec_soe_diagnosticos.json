@@ -1,0 +1,456 @@
+{
+  "notes": {
+    "primary_spec": "Block-exogenous SOE SVAR (p_ext=2, p_dom=4, trend_mode='chile_only', 6-partner UN Comtrade 2007 weights, 1997Q2-2026Q2)",
+    "units": {
+      "*_cf_4a_pct": "Annualized 16-quarter vs prior-16-quarter rolling per-capita growth (%)",
+      "*_hd_ext_total_qlog": "Quarterly log-growth historical contribution of joint external block (order-invariant)"
+    },
+    "fevd_convention": "Standard h-step-ahead FEVD summing impulse steps 0..h-1 (index h-1)."
+  },
+  "stationarity": {
+    "d_imacec": {
+      "n": 122,
+      "adf_stat": -2.841,
+      "adf_p": 0.0527,
+      "adf_lags": 11,
+      "kpss_stat": 0.137,
+      "kpss_p": 0.1
+    },
+    "d_no_minero": {
+      "n": 122,
+      "adf_stat": -2.91,
+      "adf_p": 0.0442,
+      "adf_lags": 11,
+      "kpss_stat": 0.085,
+      "kpss_p": 0.1
+    },
+    "g_partners6": {
+      "n": 121,
+      "adf_stat": -8.538,
+      "adf_p": 0.0,
+      "adf_lags": 1,
+      "kpss_stat": 0.368,
+      "kpss_p": 0.0909
+    },
+    "g_g20": {
+      "n": 117,
+      "adf_stat": -8.778,
+      "adf_p": 0.0,
+      "adf_lags": 1,
+      "kpss_stat": 0.033,
+      "kpss_p": 0.1
+    },
+    "d_real_copper": {
+      "n": 126,
+      "adf_stat": -8.138,
+      "adf_p": 0.0,
+      "adf_lags": 1,
+      "kpss_stat": 0.102,
+      "kpss_p": 0.1
+    },
+    "d_real_brent": {
+      "n": 126,
+      "adf_stat": -7.854,
+      "adf_p": 0.0,
+      "adf_lags": 1,
+      "kpss_stat": 0.077,
+      "kpss_p": 0.1
+    },
+    "d_ctot": {
+      "n": 120,
+      "adf_stat": -8.408,
+      "adf_p": 0.0,
+      "adf_lags": 1,
+      "kpss_stat": 0.093,
+      "kpss_p": 0.1
+    },
+    "d_us_real10y": {
+      "n": 126,
+      "adf_stat": -9.951,
+      "adf_p": 0.0,
+      "adf_lags": 0,
+      "kpss_stat": 0.334,
+      "kpss_p": 0.1
+    },
+    "fin_stress": {
+      "n": 126,
+      "adf_stat": -6.649,
+      "adf_p": 0.0,
+      "adf_lags": 0,
+      "kpss_stat": 0.154,
+      "kpss_p": 0.1
+    }
+  },
+  "lag_selection_common_sample_imacec": {
+    "p_ext=1, p_dom=1": {
+      "n_est": 109,
+      "max_eig": 0.599,
+      "r2_non_pan": 0.9432,
+      "partial_r2_ext": 0.1438,
+      "lb_p4": 0.0114,
+      "aic": -916.01,
+      "bic": -872.94
+    },
+    "p_ext=2, p_dom=2": {
+      "n_est": 109,
+      "max_eig": 0.546,
+      "r2_non_pan": 0.9459,
+      "partial_r2_ext": 0.1745,
+      "lb_p4": 0.0066,
+      "aic": -909.34,
+      "bic": -850.13
+    },
+    "p_ext=2, p_dom=4 (principal)": {
+      "n_est": 109,
+      "max_eig": 0.823,
+      "r2_non_pan": 0.9544,
+      "partial_r2_ext": 0.2369,
+      "lb_p4": 0.7235,
+      "aic": -924.1,
+      "bic": -859.51
+    },
+    "p_ext=4, p_dom=4": {
+      "n_est": 109,
+      "max_eig": 0.824,
+      "r2_non_pan": 0.9606,
+      "partial_r2_ext": 0.3395,
+      "lb_p4": 0.3395,
+      "aic": -919.85,
+      "bic": -828.34
+    }
+  },
+  "fevd_and_bootstrap": {
+    "imacec": {
+      "n_eval": 117,
+      "n_est": 109,
+      "lb_p4": 0.7235,
+      "partial_r2_ext_pct": 23.7,
+      "chile_trend_pp_decade": -0.381,
+      "chile_trend_t": -0.44,
+      "growth_ext_fevd_pct": {
+        "h=1": 5.7,
+        "h=4": 20.4,
+        "h=8": 20.1,
+        "h=16": 20.0,
+        "h=32": 20.0
+      },
+      "level_ext_fevd_pct": {
+        "h=1": 5.7,
+        "h=4": 33.8,
+        "h=8": 44.0,
+        "h=16": 49.6,
+        "h=32": 52.2
+      },
+      "fevd_g16_bias_corrected_pct": 7.6,
+      "fevd_g16_boot_bias_pp": 12.4,
+      "fevd_lvl16_bias_corrected_pct": 43.0,
+      "zero_external_null_mc": {
+        "null_fevd16_mean_pct": 14.3,
+        "null_fevd16_p95_pct": 23.4,
+        "null_partial_r2_mean_pct": 15.2,
+        "null_partial_r2_p95_pct": 25.0
+      },
+      "bootstrap_ext_08_23_pct_ci": [
+        45.2,
+        102.1
+      ],
+      "bootstrap_ext_13_23_pct_ci": [
+        8.3,
+        80.1
+      ],
+      "bootstrap_valid_reps": 400
+    },
+    "no_minero": {
+      "n_eval": 117,
+      "n_est": 109,
+      "lb_p4": 0.7026,
+      "partial_r2_ext_pct": 27.2,
+      "chile_trend_pp_decade": -0.025,
+      "chile_trend_t": -0.03,
+      "growth_ext_fevd_pct": {
+        "h=1": 8.6,
+        "h=4": 27.0,
+        "h=8": 27.1,
+        "h=16": 27.1,
+        "h=32": 27.1
+      },
+      "level_ext_fevd_pct": {
+        "h=1": 8.6,
+        "h=4": 37.0,
+        "h=8": 48.3,
+        "h=16": 54.4,
+        "h=32": 56.9
+      },
+      "fevd_g16_bias_corrected_pct": 15.4,
+      "fevd_g16_boot_bias_pp": 11.7,
+      "fevd_lvl16_bias_corrected_pct": 48.3,
+      "zero_external_null_mc": {
+        "null_fevd16_mean_pct": 14.2,
+        "null_fevd16_p95_pct": 23.6,
+        "null_partial_r2_mean_pct": 15.0,
+        "null_partial_r2_p95_pct": 24.2
+      },
+      "bootstrap_ext_08_23_pct_ci": [
+        54.4,
+        115.8
+      ],
+      "bootstrap_ext_13_23_pct_ci": [
+        14.9,
+        94.9
+      ],
+      "bootstrap_valid_reps": 400
+    }
+  },
+  "shapley_channels_120_orderings": {
+    "imacec": {
+      "g_partners6": {
+        "shapley_08_23_pp": 1.607,
+        "shapley_13_23_pp": 0.396,
+        "cholesky_min_08_23_pp": 1.046,
+        "cholesky_max_08_23_pp": 2.108
+      },
+      "d_real_copper": {
+        "shapley_08_23_pp": 1.14,
+        "shapley_13_23_pp": 0.731,
+        "cholesky_min_08_23_pp": 0.472,
+        "cholesky_max_08_23_pp": 1.544
+      },
+      "d_real_brent": {
+        "shapley_08_23_pp": 0.154,
+        "shapley_13_23_pp": 0.029,
+        "cholesky_min_08_23_pp": 0.015,
+        "cholesky_max_08_23_pp": 0.344
+      },
+      "d_us_real10y": {
+        "shapley_08_23_pp": 0.056,
+        "shapley_13_23_pp": 0.084,
+        "cholesky_min_08_23_pp": 0.037,
+        "cholesky_max_08_23_pp": 0.1
+      },
+      "fin_stress": {
+        "shapley_08_23_pp": 0.245,
+        "shapley_13_23_pp": 0.07,
+        "cholesky_min_08_23_pp": 0.095,
+        "cholesky_max_08_23_pp": 0.353
+      },
+      "total_external": {
+        "shapley_08_23_pp": 3.202,
+        "shapley_13_23_pp": 1.309,
+        "cholesky_min_08_23_pp": 3.202,
+        "cholesky_max_08_23_pp": 3.202
+      }
+    },
+    "no_minero": {
+      "g_partners6": {
+        "shapley_08_23_pp": 2.108,
+        "shapley_13_23_pp": 0.506,
+        "cholesky_min_08_23_pp": 1.391,
+        "cholesky_max_08_23_pp": 2.768
+      },
+      "d_real_copper": {
+        "shapley_08_23_pp": 1.414,
+        "shapley_13_23_pp": 0.912,
+        "cholesky_min_08_23_pp": 0.581,
+        "cholesky_max_08_23_pp": 1.985
+      },
+      "d_real_brent": {
+        "shapley_08_23_pp": 0.129,
+        "shapley_13_23_pp": 0.069,
+        "cholesky_min_08_23_pp": -0.022,
+        "cholesky_max_08_23_pp": 0.295
+      },
+      "d_us_real10y": {
+        "shapley_08_23_pp": 0.086,
+        "shapley_13_23_pp": 0.217,
+        "cholesky_min_08_23_pp": 0.045,
+        "cholesky_max_08_23_pp": 0.168
+      },
+      "fin_stress": {
+        "shapley_08_23_pp": 0.323,
+        "shapley_13_23_pp": 0.116,
+        "cholesky_min_08_23_pp": 0.121,
+        "cholesky_max_08_23_pp": 0.47
+      },
+      "total_external": {
+        "shapley_08_23_pp": 4.059,
+        "shapley_13_23_pp": 1.821,
+        "cholesky_min_08_23_pp": 4.059,
+        "cholesky_max_08_23_pp": 4.059
+      }
+    }
+  },
+  "ardl_and_ecm": {
+    "imacec": {
+      "copper_chile_trend": {
+        "n_eval": 114,
+        "n_est": 106,
+        "r2": 0.959,
+        "adj_r2": 0.9468,
+        "lr_price": 0.086,
+        "lr_activity": 0.046,
+        "ecm_alpha": -0.1848,
+        "ecm_t_alpha": -2.54,
+        "ecm_price_lvl_coef": 0.0149,
+        "ecm_price_lvl_p": 0.0117,
+        "ecm_bounds_F": 3.71,
+        "cointegration_supported": false,
+        "summary": {
+          "obs_2008Q4": 4.463902995831859,
+          "cf_2008Q4": 2.5720795229174476,
+          "cf_2013Q4": 2.763351324481045,
+          "cf_2017Q4": 2.5659899823143872,
+          "cf_2023Q4": 0.5749096762312167,
+          "cf_2024Q4": 1.8801466853427096,
+          "last_q": "2026Q2",
+          "cf_last": 2.1517107934630575,
+          "ext_08_23_pp": 2.182233241859821,
+          "ext_08_23_pct": 52.213993137928824,
+          "ext_13_23_pp": 0.6511425738035426,
+          "ext_13_23_pct": 22.930912516927776
+        }
+      },
+      "copper_no_trend": {
+        "n_eval": 114,
+        "n_est": 106,
+        "r2": 0.9581,
+        "adj_r2": 0.9462,
+        "lr_price": 0.079,
+        "lr_activity": 0.644,
+        "ecm_alpha": -0.043,
+        "ecm_t_alpha": -1.26,
+        "ecm_price_lvl_coef": 0.0105,
+        "ecm_price_lvl_p": 0.039,
+        "ecm_bounds_F": 2.19,
+        "cointegration_supported": false,
+        "summary": {
+          "obs_2008Q4": 4.463902995831859,
+          "cf_2008Q4": 2.4952999709785706,
+          "cf_2013Q4": 2.8606150006168507,
+          "cf_2017Q4": 2.933607257021542,
+          "cf_2023Q4": 0.8817186117838549,
+          "cf_2024Q4": 2.157216409385132,
+          "last_q": "2026Q2",
+          "cf_last": 2.5295532941036702,
+          "ext_08_23_pp": 2.5658217293513363,
+          "ext_08_23_pct": 61.392061856468246,
+          "ext_13_23_pp": 0.8606878332203749,
+          "ext_13_23_pct": 30.310347076023373
+        }
+      },
+      "ctot_chile_trend": {
+        "n_eval": 109,
+        "n_est": 101,
+        "r2": 0.9592,
+        "adj_r2": 0.9463,
+        "lr_price": 0.95,
+        "lr_activity": 0.078,
+        "ecm_alpha": -0.1511,
+        "ecm_t_alpha": -2.26,
+        "ecm_price_lvl_coef": 0.1229,
+        "ecm_price_lvl_p": 0.0258,
+        "ecm_bounds_F": 3.04,
+        "cointegration_supported": false,
+        "summary": {
+          "obs_2008Q4": 4.463902995831859,
+          "cf_2008Q4": 2.617491609546385,
+          "cf_2013Q4": 2.743477060558175,
+          "cf_2017Q4": 2.693521902114737,
+          "cf_2023Q4": 0.7313737116950936,
+          "cf_2024Q4": 2.110510488224593,
+          "last_q": "2025Q1",
+          "cf_last": 2.2956311046573363,
+          "ext_08_23_pp": 2.2932851906947604,
+          "ext_08_23_pct": 54.871117767502966,
+          "ext_13_23_pp": 0.8274808731902894,
+          "ext_13_23_pct": 29.140916714627974
+        }
+      }
+    },
+    "no_minero": {
+      "copper_chile_trend": {
+        "n_eval": 114,
+        "n_est": 106,
+        "r2": 0.9588,
+        "adj_r2": 0.9464,
+        "lr_price": 0.107,
+        "lr_activity": 0.163,
+        "ecm_alpha": -0.1391,
+        "ecm_t_alpha": -2.43,
+        "ecm_price_lvl_coef": 0.0167,
+        "ecm_price_lvl_p": 0.0078,
+        "ecm_bounds_F": 3.75,
+        "cointegration_supported": false,
+        "summary": {
+          "obs_2008Q4": 5.413634740886231,
+          "cf_2008Q4": 2.998802995937111,
+          "cf_2013Q4": 3.507018498373493,
+          "cf_2017Q4": 3.248724863631147,
+          "cf_2023Q4": 1.1225920842018011,
+          "cf_2024Q4": 2.6417672114609214,
+          "last_q": "2026Q2",
+          "cf_last": 2.9801691210101344,
+          "ext_08_23_pp": 2.792517025227048,
+          "ext_08_23_pct": 59.8132309899377,
+          "ext_13_23_pp": 0.8645427607304912,
+          "ext_13_23_pct": 26.609755716027067
+        }
+      },
+      "copper_no_trend": {
+        "n_eval": 114,
+        "n_est": 106,
+        "r2": 0.9583,
+        "adj_r2": 0.9464,
+        "lr_price": 0.101,
+        "lr_activity": 0.637,
+        "ecm_alpha": -0.0422,
+        "ecm_t_alpha": -1.42,
+        "ecm_price_lvl_coef": 0.0128,
+        "ecm_price_lvl_p": 0.0186,
+        "ecm_bounds_F": 2.9,
+        "cointegration_supported": false,
+        "summary": {
+          "obs_2008Q4": 5.413634740886231,
+          "cf_2008Q4": 2.9361797710138138,
+          "cf_2013Q4": 3.5863389551722857,
+          "cf_2017Q4": 3.5447437765584455,
+          "cf_2023Q4": 1.3658040707759334,
+          "cf_2024Q4": 2.8626152590119025,
+          "last_q": "2026Q2",
+          "cf_last": 3.28050863358329,
+          "ext_08_23_pp": 3.0983522367244776,
+          "ext_08_23_pct": 66.36394920755174,
+          "ext_13_23_pp": 1.0284342905058308,
+          "ext_13_23_pct": 31.65417198939088
+        }
+      },
+      "ctot_chile_trend": {
+        "n_eval": 109,
+        "n_est": 101,
+        "r2": 0.9608,
+        "adj_r2": 0.9483,
+        "lr_price": 1.252,
+        "lr_activity": 0.115,
+        "ecm_alpha": -0.1199,
+        "ecm_t_alpha": -2.34,
+        "ecm_price_lvl_coef": 0.1465,
+        "ecm_price_lvl_p": 0.0153,
+        "ecm_bounds_F": 3.35,
+        "cointegration_supported": false,
+        "summary": {
+          "obs_2008Q4": 5.413634740886231,
+          "cf_2008Q4": 3.086916143715368,
+          "cf_2013Q4": 3.411501786200044,
+          "cf_2017Q4": 3.353128925568871,
+          "cf_2023Q4": 1.2884604703140123,
+          "cf_2024Q4": 2.9022714847449116,
+          "last_q": "2025Q1",
+          "cf_last": 3.14237914119353,
+          "ext_08_23_pp": 2.8702722635610023,
+          "ext_08_23_pct": 61.47867903882411,
+          "ext_13_23_pp": 1.1259278590161514,
+          "ext_13_23_pct": 34.65492586737299
+        }
+      }
+    }
+  }
+}

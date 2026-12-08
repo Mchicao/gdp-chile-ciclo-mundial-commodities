@@ -1,0 +1,171 @@
+{
+  "retrieved_utc": "2026-12-03T03:30:51.237597+00:00",
+  "sources": {
+    "copper_usd": {
+      "provider": "FRED",
+      "series_id": "PCOPPUSDM",
+      "start": "1992-01-01",
+      "end": "2026-10-01",
+      "n_obs": 418
+    },
+    "brent_usd": {
+      "provider": "FRED",
+      "series_id": "POILBREUSDM",
+      "start": "1992-01-01",
+      "end": "2026-10-01",
+      "n_obs": 418
+    },
+    "us_cpi": {
+      "provider": "FRED",
+      "series_id": "CPIAUCSL",
+      "start": "1947-01-01",
+      "end": "2026-10-01",
+      "n_obs": 957
+    },
+    "us_real10y": {
+      "provider": "FRED",
+      "series_id": "REAINTRATREARAT10Y",
+      "start": "1982-01-01",
+      "end": "2026-11-01",
+      "n_obs": 539
+    },
+    "vix": {
+      "provider": "FRED",
+      "series_id": "VIXCLS",
+      "start": "1990-01-02",
+      "end": "2026-12-01",
+      "n_obs": 9329
+    },
+    "us_gdp_lvl": {
+      "provider": "FRED",
+      "series_id": "GDPC1",
+      "start": "1947-01-01",
+      "end": "2026-07-01",
+      "n_obs": 319
+    },
+    "ea_gdp_lvl": {
+      "provider": "FRED",
+      "series_id": "CLVMNACSCAB1GQEA19",
+      "start": "1995-01-01",
+      "end": "2026-07-01",
+      "n_obs": 127
+    },
+    "jpn_gdp_lvl": {
+      "provider": "FRED",
+      "series_id": "JPNRGDPEXP",
+      "start": "1994-01-01",
+      "end": "2026-07-01",
+      "n_obs": 131
+    },
+    "kor_gdp_lvl": {
+      "provider": "FRED",
+      "series_id": "NGDPRSAXDCKRQ",
+      "start": "1960-01-01",
+      "end": "2026-04-01",
+      "n_obs": 266
+    },
+    "bra_gdp_lvl": {
+      "provider": "FRED",
+      "series_id": "NGDPRSAXDCBRQ",
+      "start": "1996-01-01",
+      "end": "2026-04-01",
+      "n_obs": 122
+    },
+    "bis_usd_broad": {
+      "provider": "BIS",
+      "series_id": "WS_EER/M.N.B.US",
+      "start": "1994-01-01",
+      "end": "2026-10-01",
+      "n_obs": 394
+    },
+    "imf_ctot": {
+      "provider": "DBnomics/IMF",
+      "series_id": "IMF/PCTOT/M.CL.xm_gdp.R_FW_IX",
+      "start": "1980-01-01",
+      "end": "2025-03-01",
+      "n_obs": 543
+    },
+    "oecd_qna_g20_chn": {
+      "provider": "OECD SDMX",
+      "dataset": "DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_G20",
+      "columns": {
+        "BRA": {
+          "start": "1996Q2",
+          "end": "2026Q2",
+          "n_obs": 121
+        },
+        "CHN": {
+          "start": "2011Q1",
+          "end": "2026Q3",
+          "n_obs": 63
+        },
+        "G20": {
+          "start": "1997Q2",
+          "end": "2026Q2",
+          "n_obs": 117
+        },
+        "JPN": {
+          "start": "1960Q2",
+          "end": "2026Q3",
+          "n_obs": 266
+        },
+        "KOR": {
+          "start": "1960Q2",
+          "end": "2026Q3",
+          "n_obs": 266
+        },
+        "USA": {
+          "start": "1947Q2",
+          "end": "2026Q3",
+          "n_obs": 318
+        }
+      }
+    },
+    "wb_wdi_annual": {
+      "provider": "World Bank WDI",
+      "indicator": "NY.GDP.MKTP.KD.ZG",
+      "start": 1961,
+      "end": 2025
+    }
+  },
+  "weights": {
+    "partners6_comtrade_2007": {
+      "source": "UN_COMTRADE_2007_LIVE",
+      "coverage_pct_of_chile_exports": 70.54,
+      "weights": {
+        "CHN": 0.216747,
+        "USA": 0.178966,
+        "EMU": 0.29591,
+        "JPN": 0.155067,
+        "KOR": 0.083229,
+        "BRA": 0.070081
+      }
+    },
+    "partners5_comtrade_2007": {
+      "source": "UN_COMTRADE_2007_5_PARTNER",
+      "coverage_pct_of_chile_exports": 49.67,
+      "weights": {
+        "CHN": 0.3078,
+        "USA": 0.2542,
+        "JPN": 0.2202,
+        "KOR": 0.1182,
+        "BRA": 0.0996
+      }
+    },
+    "partners6_high_china_sensitivity": {
+      "source": "POST_2015_HIGH_CHINA_SENSITIVITY",
+      "weights": {
+        "CHN": 0.35,
+        "USA": 0.18,
+        "EMU": 0.15,
+        "JPN": 0.14,
+        "KOR": 0.1,
+        "BRA": 0.08
+      }
+    }
+  },
+  "notes": [
+    "US CPI (CPIAUCSL) missing months ['2025-10-01'] (BLS shutdown gap); linearly interpolated in log-CPI before quarterly averaging.",
+    "China pre-2011 quarterly growth (1995Q2-2010Q4) is a retrospective annual-flow Boot-Feibes-Lisman backfill preserving exact WDI annual-average GDP growth, truncated at 2010; OECD QNA begins 2011Q1."
+  ]
+}
